@@ -1,0 +1,12 @@
+include:
+  - project: 'root/ci-templates'
+    ref: v1.0.0
+    file:
+      - '/gitleaks.yml'
+      - '/mirror-github.yml'
+
+yaml_check:
+  stage: test
+  image: pipelinecomponents/yamllint:0.35.27
+  script:
+    - yamllint -d relaxed .
